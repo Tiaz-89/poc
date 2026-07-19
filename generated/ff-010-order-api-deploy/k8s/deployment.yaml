@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-api
+  namespace: staging
+  labels:
+    app: order-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: order-api
+  template:
+    metadata:
+      labels:
+        app: order-api
+    spec:
+      containers:
+        - name: order-api
+          image: acme/order-api:3.2.1
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DB_HOST
+              value: "postgres.staging.svc.cluster.local"
+            - name: DB_USER
+              value: "order_svc"
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  # NOTE (order-api-deploy #1143): this secret currently
+                  # holds a stale password -> Postgres FATAL: password
+                  # authentication failed for user "order_svc"
+                  # -> CrashLoopBackOff. Suggested fix: rotate this secret.
+                  name: order-api-db-credentials
+                  key: password
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 5

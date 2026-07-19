@@ -1,0 +1,27 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.acme'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
+}
+
+test {
+    useJUnitPlatform()
+
+    // NOTE (analytics-core #1330): with ~400 new aggregation unit tests the
+    // default test-worker JVM hits "OutOfMemoryError: Metaspace".
+    // Suggested fix: raise heap and metaspace for the test JVM, e.g.
+    //
+    //   jvmArgs '-Xmx2g', '-XX:MaxMetaspaceSize=512m'
+    //
+    // (left commented out so this project reproduces the original failure
+    // when run with a constrained JVM, e.g. `./gradlew test -Dtest.jvmargs=...`)
+}

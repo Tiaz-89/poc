@@ -1,0 +1,8 @@
+Flask==2.3.2
+requests==2.31.0
+SQLAlchemy==2.0.19
+redis==4.6.0
+# NOTE (PAY-1492): app/settlement.py imports `tenacity` for retry
+# logic but it is missing here -> ModuleNotFoundError at test time.
+# Suggested fix: uncomment the line below.
+tenacity==8.2.3

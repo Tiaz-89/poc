@@ -1,0 +1,155 @@
+{
+  "generated_at": "2026-06-29T12:57:45.741961",
+  "total_services": 8,
+  "passed": 6,
+  "failed": 0,
+  "errors": 2,
+  "services": [
+    {
+      "name": "ff-001-payment-service",
+      "path": "C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\generated\\ff-001-payment-service",
+      "status": "passed",
+      "duration_seconds": 33.122972,
+      "venv_setup_ok": true,
+      "install_ok": true,
+      "tests_ok": true,
+      "return_code": 0,
+      "stdout_tail": "\n\n============================= test session starts =============================\nplatform win32 -- Python 3.14.3, pytest-9.1.1, pluggy-1.6.0 -- C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-001-payment-service\\Scripts\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\generated\\ff-001-payment-service\ncollecting ... collected 2 items\n\ntests/test_settlement.py::test_process_success PASSED                    [ 50%]\ntests/test_settlement.py::test_process_retries_on_failure PASSED         [100%]\n\n- generated xml file: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\junit-ff-001-payment-service.xml -\n============================== 2 passed in 4.20s ==============================\n",
+      "stderr_tail": "\n[notice] A new release of pip is available: 25.3 -> 26.1.2\n[notice] To update, run: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-001-payment-service\\Scripts\\python.exe -m pip install --upgrade pip\nERROR: To modify pip, please run the following command:\nC:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-001-payment-service\\Scripts\\python.exe -m pip install --quiet --upgrade pip\n\n\n[notice] A new release of pip is available: 25.3 -> 26.1.2\n[notice] To update, run: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-001-payment-service\\Scripts\\python.exe -m pip install --upgrade pip\n\n",
+      "junit_summary": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "time": 4.043
+      }
+    },
+    {
+      "name": "ff-004-notification-svc",
+      "path": "C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\generated\\ff-004-notification-svc",
+      "status": "passed",
+      "duration_seconds": 19.289783,
+      "venv_setup_ok": true,
+      "install_ok": true,
+      "tests_ok": true,
+      "return_code": 0,
+      "stdout_tail": "\n\n============================= test session starts =============================\nplatform win32 -- Python 3.14.3, pytest-9.1.1, pluggy-1.6.0 -- C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-004-notification-svc\\Scripts\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\generated\\ff-004-notification-svc\ncollecting ... collected 1 item\n\ntests/test_health.py::test_healthz PASSED                                [100%]\n\n- generated xml file: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\junit-ff-004-notification-svc.xml -\n============================== 1 passed in 0.27s ==============================\n",
+      "stderr_tail": "\n[notice] A new release of pip is available: 25.3 -> 26.1.2\n[notice] To update, run: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-004-notification-svc\\Scripts\\python.exe -m pip install --upgrade pip\nERROR: To modify pip, please run the following command:\nC:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-004-notification-svc\\Scripts\\python.exe -m pip install --quiet --upgrade pip\n\n\n[notice] A new release of pip is available: 25.3 -> 26.1.2\n[notice] To update, run: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-004-notification-svc\\Scripts\\python.exe -m pip install --upgrade pip\n\n",
+      "junit_summary": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "time": 0.176
+      }
+    },
+    {
+      "name": "ff-005-pricing-engine",
+      "path": "C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\generated\\ff-005-pricing-engine",
+      "status": "error",
+      "duration_seconds": 24.695425,
+      "venv_setup_ok": true,
+      "install_ok": false,
+      "tests_ok": false,
+      "return_code": null,
+      "stdout_tail": "\n",
+      "stderr_tail": "...[truncated]...\n -m pip install --quiet --upgrade pip\n\n  error: subprocess-exited-with-error\n  \n  Building wheel for pydantic-core (pyproject.toml) did not run successfully.\n  exit code: 1\n  \n  [51 lines of output]\n  Python reports SOABI: cp314-win_amd64\n  Computed rustc target triple: x86_64-pc-windows-msvc\n  Installation directory: C:\\Users\\pallabjyoti.saikia\\AppData\\Local\\puccinialin\\puccinialin\\Cache\n  Rustup already downloaded\n  Installing rust to C:\\Users\\pallabjyoti.saikia\\AppData\\Local\\puccinialin\\puccinialin\\Cache\\rustup\n  warn: It looks like you have an existing rustup settings file at:\n  warn: C:\\Users\\pallabjyoti.saikia\\AppData\\Local\\puccinialin\\puccinialin\\Cache\\rustup\\settings.toml\n  warn: Rustup will install the default toolchain as specified in the settings file,\n  warn: instead of the one inferred from the default host triple.\n  warn: installing msvc toolchain without its prerequisites\n  info: profile set to minimal\n  info: setting default host triple to x86_64-pc-windows-msvc\n  warn: Updating existing toolchain, profile choice will be ignored\n  info: syncing channel updates for stable-x86_64-pc-windows-msvc\n  info: default toolchain set to stable-x86_64-pc-windows-msvc\n  Checking if cargo is installed\n  cargo 1.96.0 (30a34c682 2026-05-25)\n  Rust not found, installing into a temporary directory\n  Running `maturin pep517 build-wheel -i C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-005-pricing-engine\\Scripts\\python.exe --compatibility off`\n  \u00f0\u0178\u201c\u00a6 Including license file `LICENSE`\n  \u00f0\u0178\\x8d\u00b9 Building a mixed python/rust project\n  \u00f0\u0178\\x90\\x8d Found CPython 3.14 at C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-005-pricing-engine\\Scripts\\python.exe\n  \u00f0\u0178\u201d\u2014 Found pyo3 bindings\n  \u00f0\u0178\u201c\u00a1 Using build options features, bindings from pyproject.toml\n     Compiling autocfg v1.1.0\n     Compiling proc-macro2 v1.0.69\n     Compiling quote v1.0.29\n     Compiling target-lexicon v0.12.9\n     Compiling unicode-ident v1.0.10\n     Compiling cc v1.0.79\n     Compiling once_cell v1.18.0\n     Compiling heck v0.4.1\n     Compiling static_assertions v1.1.0\n  error: linker `link.exe` not found\n    |\n    = note: program not found\n  \n  note: the msvc targets depend on the msvc linker but `link.exe` was not found\n  \n  note: please ensure that Visual Studio 2017 or later, or Build Tools for Visual Studio were installed with the Visual C++ option\n  \n  note: VS Code is a different product, and is not sufficient\n  \n  error: could not compile `quote` (build script) due to 1 previous error\n  warning: build failed, waiting for other jobs to finish...\n  error: could not compile `proc-macro2` (build script) due to 1 previous error\n  error: could not compile `target-lexicon` (build script) due to 1 previous error\n  \u00f0\u0178\u2019\u00a5 maturin failed\n    Caused by: Failed to build a native library through cargo\n    Caused by: Cargo build finished with \"exit code: 101\": `\"cargo\" \"rustc\" \"--profile\" \"release\" \"--features\" \"pyo3/extension-module\" \"--message-format\" \"json-render-diagnostics\" \"--manifest-path\" \"C:\\\\Users\\\\pallabjyoti.saikia\\\\AppData\\\\Local\\\\Temp\\\\1\\\\pip-install-7ovr5qsv\\\\pydantic-core_3fa61362d1da4de985b211dab455b7b0\\\\Cargo.toml\" \"--lib\" \"--crate-type\" \"cdylib\"`\n  Error: command ['maturin', 'pep517', 'build-wheel', '-i', 'C:\\\\Users\\\\pallabjyoti.saikia\\\\.jenkins\\\\workspace\\\\AziroPocBuild\\\\.test-work\\\\venv-ff-005-pricing-engine\\\\Scripts\\\\python.exe', '--compatibility', 'off'] returned non-zero exit status 1\n  [end of output]\n  \n  note: This error originates from a subprocess, and is likely not a problem with pip.\n  ERROR: Failed building wheel for pydantic-core\n\n[notice] A new release of pip is available: 25.3 -> 26.1.2\n[notice] To update, run: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-005-pricing-engine\\Scripts\\python.exe -m pip install --upgrade pip\nerror: failed-wheel-build-for-install\n\nFailed to build installable wheels for some pyproject.toml based projects\n\npydantic-core\n",
+      "junit_summary": null
+    },
+    {
+      "name": "ff-011-auth-service",
+      "path": "C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\generated\\ff-011-auth-service",
+      "status": "passed",
+      "duration_seconds": 20.301259,
+      "venv_setup_ok": true,
+      "install_ok": true,
+      "tests_ok": true,
+      "return_code": 0,
+      "stdout_tail": "\n\n============================= test session starts =============================\nplatform win32 -- Python 3.14.3, pytest-9.1.1, pluggy-1.6.0 -- C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-011-auth-service\\Scripts\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\generated\\ff-011-auth-service\nconfigfile: setup.cfg\nplugins: cov-4.1.0\ncollecting ... collected 13 items\n\ntests/test_auth.py::test_register_and_login PASSED                       [  7%]\ntests/test_auth.py::test_login_wrong_password PASSED                     [ 15%]\ntests/test_auth.py::test_login_unknown_user PASSED                       [ 23%]\ntests/test_auth.py::test_register_duplicate_user PASSED                  [ 30%]\ntests/test_middleware.py::test_authenticate_valid_token PASSED           [ 38%]\ntests/test_middleware.py::test_authenticate_missing_header PASSED        [ 46%]\ntests/test_middleware.py::test_authenticate_malformed_header PASSED      [ 53%]\ntests/test_middleware.py::test_authenticate_invalid_token PASSED         [ 61%]\ntests/test_tokens_extra.py::test_create_and_decode_access_token PASSED   [ 69%]\ntests/test_tokens_extra.py::test_refresh_access_token PASSED             [ 76%]\ntests/test_tokens_extra.py::test_refresh_with_access_token_rejected PASSED [ 84%]\ntests/test_tokens_extra.py::test_decode_expired_token_raises PASSED      [ 92%]\ntests/test_tokens_extra.py::test_decode_garbage_token_raises PASSED      [100%]\n\n- generated xml file: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\junit-ff-011-auth-service.xml -\n\n---------- coverage: platform win32, python 3.14.3-final-0 -----------\nName                Stmts   Miss  Cover\n---------------------------------------\napp\\__init__.py         0      0   100%\napp\\auth.py            15      0   100%\napp\\middleware.py      10      0   100%\napp\\tokens.py          27      0   100%\n---------------------------------------\nTOTAL                  52      0   100%\n\nRequired test coverage of 85% reached. Total coverage: 100.00%\n============================= 13 passed in 1.43s ==============================\n",
+      "stderr_tail": "\n[notice] A new release of pip is available: 25.3 -> 26.1.2\n[notice] To update, run: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-011-auth-service\\Scripts\\python.exe -m pip install --upgrade pip\nERROR: To modify pip, please run the following command:\nC:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-011-auth-service\\Scripts\\python.exe -m pip install --quiet --upgrade pip\n\n\n[notice] A new release of pip is available: 25.3 -> 26.1.2\n[notice] To update, run: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-011-auth-service\\Scripts\\python.exe -m pip install --upgrade pip\n\n",
+      "junit_summary": {
+        "tests": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "time": 1.346
+      }
+    },
+    {
+      "name": "ff-012-reporting-svc",
+      "path": "C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\generated\\ff-012-reporting-svc",
+      "status": "passed",
+      "duration_seconds": 18.399264,
+      "venv_setup_ok": true,
+      "install_ok": true,
+      "tests_ok": true,
+      "return_code": 0,
+      "stdout_tail": "\n\n============================= test session starts =============================\nplatform win32 -- Python 3.14.3, pytest-9.1.1, pluggy-1.6.0 -- C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-012-reporting-svc\\Scripts\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\generated\\ff-012-reporting-svc\ncollecting ... collected 4 items\n\ntests/test_exchange.py::test_get_rate_mocked PASSED                      [ 25%]\ntests/test_exchange.py::test_convert_usd_eur_mocked PASSED               [ 50%]\ntests/test_exchange_mocked.py::test_get_rate_mocked PASSED               [ 75%]\ntests/test_exchange_mocked.py::test_convert_usd_eur_mocked PASSED        [100%]\n\n- generated xml file: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\junit-ff-012-reporting-svc.xml -\n============================== 4 passed in 0.27s ==============================\n",
+      "stderr_tail": "\n[notice] A new release of pip is available: 25.3 -> 26.1.2\n[notice] To update, run: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-012-reporting-svc\\Scripts\\python.exe -m pip install --upgrade pip\nERROR: To modify pip, please run the following command:\nC:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-012-reporting-svc\\Scripts\\python.exe -m pip install --quiet --upgrade pip\n\n\n[notice] A new release of pip is available: 25.3 -> 26.1.2\n[notice] To update, run: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-012-reporting-svc\\Scripts\\python.exe -m pip install --upgrade pip\n\n",
+      "junit_summary": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "time": 0.18
+      }
+    },
+    {
+      "name": "ff-013-billing-gateway",
+      "path": "C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\generated\\ff-013-billing-gateway",
+      "status": "error",
+      "duration_seconds": 16.460486,
+      "venv_setup_ok": true,
+      "install_ok": true,
+      "tests_ok": false,
+      "return_code": 5,
+      "stdout_tail": "\n\n============================= test session starts =============================\nplatform win32 -- Python 3.14.3, pytest-9.1.1, pluggy-1.6.0 -- C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-013-billing-gateway\\Scripts\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\generated\\ff-013-billing-gateway\ncollecting ... collected 0 items\n\n- generated xml file: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\junit-ff-013-billing-gateway.xml -\n============================ no tests ran in 0.10s ============================\n",
+      "stderr_tail": "\n[notice] A new release of pip is available: 25.3 -> 26.1.2\n[notice] To update, run: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-013-billing-gateway\\Scripts\\python.exe -m pip install --upgrade pip\nERROR: To modify pip, please run the following command:\nC:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-013-billing-gateway\\Scripts\\python.exe -m pip install --quiet --upgrade pip\n\n\n[notice] A new release of pip is available: 25.3 -> 26.1.2\n[notice] To update, run: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-013-billing-gateway\\Scripts\\python.exe -m pip install --upgrade pip\n\n",
+      "junit_summary": {
+        "tests": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "time": 0.006
+      }
+    },
+    {
+      "name": "ff-014-data-loader",
+      "path": "C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\generated\\ff-014-data-loader",
+      "status": "passed",
+      "duration_seconds": 16.17909,
+      "venv_setup_ok": true,
+      "install_ok": true,
+      "tests_ok": true,
+      "return_code": 0,
+      "stdout_tail": "\n\n============================= test session starts =============================\nplatform win32 -- Python 3.14.3, pytest-9.1.1, pluggy-1.6.0 -- C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-014-data-loader\\Scripts\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\generated\\ff-014-data-loader\ncollecting ... collected 1 item\n\ntests/test_parse.py::test_transform_row_projects_schema PASSED           [100%]\n\n- generated xml file: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\junit-ff-014-data-loader.xml -\n============================== 1 passed in 0.14s ==============================\n",
+      "stderr_tail": "\n[notice] A new release of pip is available: 25.3 -> 26.1.2\n[notice] To update, run: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-014-data-loader\\Scripts\\python.exe -m pip install --upgrade pip\nERROR: To modify pip, please run the following command:\nC:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-014-data-loader\\Scripts\\python.exe -m pip install --quiet --upgrade pip\n\n\n[notice] A new release of pip is available: 25.3 -> 26.1.2\n[notice] To update, run: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-014-data-loader\\Scripts\\python.exe -m pip install --upgrade pip\n\n",
+      "junit_summary": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "time": 0.04
+      }
+    },
+    {
+      "name": "ff-015-search-indexer",
+      "path": "C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\generated\\ff-015-search-indexer",
+      "status": "passed",
+      "duration_seconds": 19.214785,
+      "venv_setup_ok": true,
+      "install_ok": true,
+      "tests_ok": true,
+      "return_code": 0,
+      "stdout_tail": "\n\n============================= test session starts =============================\nplatform win32 -- Python 3.14.3, pytest-9.1.1, pluggy-1.6.0 -- C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-015-search-indexer\\Scripts\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\generated\\ff-015-search-indexer\ncollecting ... collected 1 item\n\ntests/integration/test_index.py::test_bulk_index PASSED                  [100%]\n\n- generated xml file: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\junit-ff-015-search-indexer.xml -\n============================== 1 passed in 0.13s ==============================\n",
+      "stderr_tail": "\n[notice] A new release of pip is available: 25.3 -> 26.1.2\n[notice] To update, run: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-015-search-indexer\\Scripts\\python.exe -m pip install --upgrade pip\nERROR: To modify pip, please run the following command:\nC:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-015-search-indexer\\Scripts\\python.exe -m pip install --quiet --upgrade pip\n\n\n[notice] A new release of pip is available: 25.3 -> 26.1.2\n[notice] To update, run: C:\\Users\\pallabjyoti.saikia\\.jenkins\\workspace\\AziroPocBuild\\.test-work\\venv-ff-015-search-indexer\\Scripts\\python.exe -m pip install --upgrade pip\n\n",
+      "junit_summary": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "time": 0.04
+      }
+    }
+  ]
+}

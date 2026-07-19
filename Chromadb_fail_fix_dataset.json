@@ -1,0 +1,215 @@
+[
+  {
+    "id": "ff-001",
+    "language_framework": "python",
+    "failure_type": "dependency_missing",
+    "pipeline_name": "payment-service",
+    "failed_stage": "Run Tests",
+    "root_cause": "ModuleNotFoundError: No module named 'tenacity'",
+    "suggested_fix": "Add tenacity==8.2.3 to requirements.txt",
+    "git_commit_id": "08c59ed9ac765216093d76d1b7e8d328ea707612",
+    "git_command": "git cherry-pick 08c59ed9ac765216093d76d1b7e8d328ea707612",
+    "error_detail_lines": [
+      "ImportError while importing test module 'tests/test_settlement.py'.",
+      "ModuleNotFoundError: No module named 'tenacity'"
+    ]
+  },
+  {
+    "id": "ff-002",
+    "language_framework": "java-maven",
+    "failure_type": "compilation_error",
+    "pipeline_name": "order-api",
+    "failed_stage": "Build",
+    "root_cause": "Compilation failure: getNetTotal() missing; BigDecimal->double",
+    "suggested_fix": "Use order.getTotal() and keep BigDecimal arithmetic",
+    "error_detail_lines": [
+      "COMPILATION ERROR :",
+      "DiscountCalculator.java:[42,17] cannot find symbol",
+      "DiscountCalculator.java:[51,9] incompatible types: java.math.BigDecimal cannot be converted to double"
+    ]
+  },
+  {
+    "id": "ff-003",
+    "language_framework": "node-npm",
+    "failure_type": "dependency_conflict",
+    "pipeline_name": "web-dashboard",
+    "failed_stage": "Install",
+    "root_cause": "ERESOLVE: react-router-dom@6 needs react>=18, project has react@17.0.2",
+    "suggested_fix": "Upgrade react/react-dom to ^18",
+    "error_detail_lines": [
+      "npm error ERESOLVE unable to resolve dependency tree",
+      "npm error Found: react@17.0.2",
+      "npm error peer react@\">=18\" from react-router-dom@6.22.0"
+    ]
+  },
+  {
+    "id": "ff-004",
+    "language_framework": "docker",
+    "failure_type": "invalid_base_image",
+    "pipeline_name": "notification-svc",
+    "failed_stage": "Docker Build",
+    "root_cause": "Base image tag python:3.12-slim-buster does not exist",
+    "suggested_fix": "Use python:3.12-slim-bookworm",
+    "error_detail_lines": [
+      "ERROR: failed to resolve source metadata for docker.io/library/python:3.12-slim-buster: not found",
+      "ERROR: failed to build: failed to solve: python:3.12-slim-buster: not found"
+    ]
+  },
+  {
+    "id": "ff-005",
+    "language_framework": "python",
+    "failure_type": "test_assertion",
+    "pipeline_name": "pricing-engine",
+    "failed_stage": "Run Tests",
+    "root_cause": "calculate_tax returned 3.999 instead of 4.00 (no rounding)",
+    "suggested_fix": "quantize to 2 decimals with ROUND_HALF_UP",
+    "git_commit_id": "838e13075c71c79017072bf5232bf343a6da7ca7",
+    "git_command": "git cherry-pick 838e13075c71c79017072bf5232bf343a6da7ca7",
+    "error_detail_lines": [
+      "=================================== FAILURES ===================================",
+      "AssertionError: assert Decimal('3.999') == Decimal('4.00')",
+      "tests/test_tax.py:41: AssertionError"
+    ]
+  },
+  {
+    "id": "ff-006",
+    "language_framework": "go",
+    "failure_type": "compilation_error",
+    "pipeline_name": "inventory-svc",
+    "failed_stage": "Build",
+    "root_cause": "int64 passed where int expected; unused variable lockErr",
+    "suggested_fix": "int(qty) and handle/discard lockErr",
+    "error_detail_lines": [
+      "cannot use qty (variable of type int64) as int value in argument to decrementStock",
+      "declared and not used: lockErr"
+    ]
+  },
+  {
+    "id": "ff-007",
+    "language_framework": "terraform",
+    "failure_type": "state_lock_contention",
+    "pipeline_name": "infra-network",
+    "failed_stage": "Plan",
+    "root_cause": "State lock held (stale) by jenkins@infra-agent-02",
+    "suggested_fix": "force-unlock stale lock; serialize infra jobs",
+    "error_detail_lines": [
+      "Error: Error acquiring the state lock",
+      "Error message: ConditionalCheckFailedException: The conditional request failed",
+      "Lock Info:   ID:        9c2f1ab4-5d3e-4f88-bb01-77ad9e6c2f10 Who: jenkins@infra-agent-02"
+    ]
+  },
+  {
+    "id": "ff-008",
+    "language_framework": "java-gradle",
+    "failure_type": "resource_exhaustion",
+    "pipeline_name": "analytics-core",
+    "failed_stage": "Build & Test",
+    "root_cause": "java.lang.OutOfMemoryError: Metaspace in test executor",
+    "suggested_fix": "raise heap and MaxMetaspaceSize for build/test JVM",
+    "error_detail_lines": [
+      "Exception in thread \"main\" java.lang.OutOfMemoryError: Metaspace",
+      "Execution failed for task ':test'.",
+      "Process 'Gradle Test Executor 3' finished with non-zero exit value 1"
+    ]
+  },
+  {
+    "id": "ff-009",
+    "language_framework": "node-react",
+    "failure_type": "import_resolution",
+    "pipeline_name": "storefront-ui",
+    "failed_stage": "Build",
+    "root_cause": "Webpack can't resolve ../../utils/formatCurrency (wrong casing)",
+    "suggested_fix": "fix import path casing to match filename",
+    "error_detail_lines": [
+      "ERROR in ./src/components/Cart/CartSummary.jsx 6:0-46",
+      "Module not found: Error: Can't resolve '../../utils/formatCurrency' in '/home/jenkins/workspace/storefront-ui/src/components/Cart'"
+    ]
+  },
+  {
+    "id": "ff-010",
+    "language_framework": "kubernetes",
+    "failure_type": "deploy_crashloop",
+    "pipeline_name": "order-api-deploy",
+    "failed_stage": "Deploy to Staging",
+    "root_cause": "Pod CrashLoopBackOff: Postgres auth failed for order_svc",
+    "suggested_fix": "update staging DB secret with rotated password",
+    "error_detail_lines": [
+      "error: deployment \"order-api\" exceeded its progress deadline",
+      "order-api-7d9c8b6f4-2xk9p    0/1      CrashLoopBackOff",
+      "FATAL: password authentication failed for user \"order_svc\""
+    ]
+  },
+  {
+    "id": "ff-011",
+    "language_framework": "python",
+    "failure_type": "quality_gate",
+    "pipeline_name": "auth-service",
+    "failed_stage": "Test + Coverage",
+    "root_cause": "Coverage 79.49% below required 85% (app/tokens.py 71%)",
+    "suggested_fix": "add tests for refresh-token logic in app/tokens.py",
+    "error_detail_lines": [
+      "TOTAL                        234     48    79%",
+      "FAIL Required test coverage of 85% not reached. Total coverage: 79.49%"
+    ]
+  },
+  {
+    "id": "ff-012",
+    "language_framework": "python",
+    "failure_type": "flaky_test_external_dep",
+    "pipeline_name": "reporting-svc",
+    "failed_stage": "Run Tests",
+    "root_cause": "Test hit live FX API -> intermittent ConnectTimeout (flaky)",
+    "suggested_fix": "mock the HTTP call for deterministic tests",
+    "git_commit_id": "876b77b4e6b4d354fed4131240d03c21310ade62",
+    "git_command": "git cherry-pick 876b77b4e6b4d354fed4131240d03c21310ade62",
+    "error_detail_lines": [
+      "FAILED tests/test_exchange.py::test_convert_usd_eur",
+      "requests.exceptions.ConnectTimeout: HTTPSConnectionPool(host='api.fx.example.com', port=443): Max retries exceeded (Connection timed out)"
+    ]
+  },
+  {
+    "id": "ff-013",
+    "language_framework": "dotnet",
+    "failure_type": "registry_auth_failure",
+    "pipeline_name": "billing-gateway",
+    "failed_stage": "Restore",
+    "root_cause": "NU1301 401 Unauthorized from private feed (expired PAT)",
+    "suggested_fix": "inject a fresh NuGet PAT from Jenkins credentials",
+    "error_detail_lines": [
+      "error NU1301: Unable to load the service index for source https://nuget.acme.io/v3/index.json.",
+      "Response status code does not indicate success: 401 (Unauthorized)."
+    ]
+  },
+  {
+    "id": "ff-014",
+    "language_framework": "python",
+    "failure_type": "lint_violation",
+    "pipeline_name": "data-loader",
+    "failed_stage": "Lint",
+    "root_cause": "flake8 violations: E501, F401 unused 'os', E302",
+    "suggested_fix": "remove unused import, wrap long line, add blank lines",
+    "git_commit_id": "1bcccb3c4873a7c9dfbcc87ec97424c9ec917d69",
+    "git_command": "git cherry-pick 1bcccb3c4873a7c9dfbcc87ec97424c9ec917d69",
+    "error_detail_lines": [
+      "src/loader/parse.py:14:80: E501 line too long (96 > 79 characters)",
+      "src/loader/parse.py:31:1: F401 'os' imported but unused",
+      "src/loader/io.py:5:1: E302 expected 2 blank lines, found 1"
+    ]
+  },
+  {
+    "id": "ff-015",
+    "language_framework": "python",
+    "failure_type": "missing_env_config",
+    "pipeline_name": "search-indexer",
+    "failed_stage": "Integration Tests",
+    "root_cause": "ELASTIC_URL env var not set in the stage -> KeyError",
+    "suggested_fix": "export ELASTIC_URL in stage env; add safe default in config",
+    "git_commit_id": "848db1322b52f81e977be0f74f44a5efbd101b3f",
+    "git_command": "git cherry-pick 848db1322b52f81e977be0f74f44a5efbd101b3f",
+    "error_detail_lines": [
+      "_______________ ERROR at setup of test_bulk_index _______________",
+      "return Settings(elastic_url=os.environ['ELASTIC_URL'])",
+      "E   KeyError: 'ELASTIC_URL'"
+    ]
+  }
+]

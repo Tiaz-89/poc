@@ -1,0 +1,230 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Cloning code from GitLab...'
+                git(
+                    url: 'https://gitlab.com/aziropocqa/aziropocaiqa.git',
+                    credentialsId: 'gitlab-repo-creds',
+                    branch: 'dev-test-branch'
+                )
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Running tests across all services...'
+                script {
+                    sh """#!/bin/bash
+                    rm -f test_output.log
+                    export PYTHONDONTWRITEBYTECODE=1
+                    python3 -u run_all_tests_new.py --root generated --report-dir reports 2>&1 | tee test_output.log
+                    """
+                    
+                    def logContent = readFile('test_output.log')
+                    boolean testsFailed = logContent.contains("-> FAIL") || logContent.contains("-> ERROR")
+
+                    if (testsFailed) {
+                        echo "⚠️ Active test failures detected in output trace. Triggering automated error analysis..."
+                        
+                        boolean shouldRerunJob = false
+                        
+                        withCredentials([
+                            string(credentialsId: 'gemini-api-key', variable: 'GEMINI_API_KEY'),
+                            usernamePassword(credentialsId: 'gitlab-repo-creds', usernameVariable: 'GIT_USER', passwordVariable: 'GIT_PASSWORD')
+                        ]) {
+                            writeSelfHealingScript()
+                            
+                            sh(script: 'python3 analyze_errors.py', returnStatus: true)
+                            
+                            String changedFiles = sh(script: "git status --porcelain | grep 'generated/' | grep -v '__pycache__' || true", returnStdout: true).trim()
+                            
+                            if (changedFiles) {
+                                echo "📦 Found validated self-healing fixes. Synchronizing changes with GitLab..."
+                                sh """#!/bin/bash
+                                echo "===================================================="
+                                echo "📋 FILES TO BE PUSHED TO GITLAB:"
+                                echo "===================================================="
+                                git status --porcelain | grep 'generated/' | grep -v '__pycache__'
+                                echo "===================================================="
+                                
+                                git config user.name "Jenkins Auto-Healer"
+                                git config user.email "jenkins-healing@example.com"
+                                
+                                git add generated/
+                                git reset HEAD **/__pycache__/* &>/dev/null || true
+                                
+                                git commit -m "chore: automated self-healing fixes applied successfully [skip ci]"
+                                
+                                REPO_URL=\$(git remote get-url origin | sed -e 's|https://||')
+                                git push https://${GIT_USER}:${GIT_PASSWORD}@\${REPO_URL} HEAD:dev-test-branch
+                                """
+                                
+                                shouldRerunJob = true
+                            } else {
+                                echo "ℹ️ No automated fixes were successfully applied to the code."
+                            }
+                        }
+                        
+                        // Explicitly mark this specific execution as a FAILURE
+                        currentBuild.result = 'FAILURE'
+                        
+                        if (shouldRerunJob) {
+                            echo "🔄 Git push complete! Triggering a new run of ${env.JOB_NAME} to verify the fixes..."
+                            build job: env.JOB_NAME, wait: false
+                        } else {
+                            echo "❌ Self-healing automation completed but active regressions remain and no fixes could be applied."
+                            error("Aborting build: Unresolved test regressions with no available hotfixes.")
+                        }
+                        
+                    } else {
+                        echo "✅ All service validation tests passed perfectly on the first run."
+                    }
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            publishHTML(target: [
+                allowMissing: true,
+                alwaysLinkToLastBuild: true,
+                keepAll: true,
+                reportDir: 'reports',
+                reportFiles: 'test-report.html',
+                reportName: 'Service Test Report'
+            ])
+            archiveArtifacts artifacts: 'reports/test-report.json', allowEmptyArchive: true
+        }
+    }
+}
+
+def writeSelfHealingScript() {
+    writeFile file: 'analyze_errors.py', text: """
+import os
+import json
+import time
+import re
+import subprocess
+import urllib.request
+import urllib.error
+import chromadb
+import sys
+import shutil
+
+def get_gemini_analysis(api_key, service_name, log_snippet):
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    prompt = f"The pipeline service '{service_name}' encountered a completely NEW failure. Provide a recommended fix for this error signature:\\n\\n{log_snippet}"
+    payload = {"contents": [{"parts": [{"text": prompt}]}]}
+    req = urllib.request.Request(url, data=json.dumps(payload).encode('utf-8'), headers={'Content-Type': 'application/json'})
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req) as response:
+                result = json.loads(response.read().decode('utf-8'))
+                return result['candidates'][0]['content']['parts'][0]['text']
+        except Exception as e:
+            if attempt < 2: time.sleep(2)
+            else: return f"AI API Error: {e}"
+    return "Failed to retrieve analysis."
+
+def extract_core_error(text):
+    if not text.strip(): return "Unknown error: Empty log block."
+    raw_lines = [line.replace('\\r', '').strip() for line in text.split('\\n')]
+    cleaned_lines = [l for l in raw_lines if l]
+    e_lines = [l for l in cleaned_lines if l.startswith('E ') or l == 'E']
+    if e_lines:
+        return re.sub(r'/var/lib/jenkins/workspace/[^/\\s]+', '[WORKSPACE_PATH]', "\\n".join(e_lines))
+    return cleaned_lines[-4] if len(cleaned_lines) >= 4 else "Isolate failure footprint failed."
+
+def analyze():
+    workspace_dir = os.getcwd()
+    log_file_path = os.path.join(workspace_dir, 'test_output.log')
+
+    if not os.path.exists(log_file_path):
+        print("⚠️ test_output.log missing.", flush=True)
+        sys.exit(1)
+
+    with open(log_file_path, 'r', encoding='utf-8', errors='ignore') as f:
+        log_content = f.read()
+
+    sections = re.split(r'=== Running: ([a-zA-Z0-9_-]+) ===', log_content)
+    if len(sections) < 2:
+        print("Could not parse service log blocks.", flush=True)
+        sys.exit(1)
+
+    service_logs = {}
+    for i in range(1, len(sections), 2):
+        s_name = sections[i]
+        s_body = sections[i+1] if (i+1) < len(sections) else ""
+        if "======================================================================" in s_body:
+            s_body = s_body.split("======================================================================")[0]
+        service_logs[s_name] = s_body
+
+    api_key = os.environ.get('GEMINI_API_KEY')
+    collection = None
+    try:
+        chroma_client = chromadb.HttpClient(host='localhost', port=8000)
+        collection = chroma_client.get_collection(name="fail_fix_pairs")
+    except Exception as e:
+        print(f"⚠️ ChromaDB unavailable fallback active: {e}", flush=True)
+
+    print("\\n>>>>>> Starting Per-Service Failure Analysis <<<<<<", flush=True)
+
+    subprocess.run("git checkout HEAD -- . && git clean -fdx -e test_output.log -e analyze_errors.py -e generated/", shell=True, cwd=workspace_dir, capture_output=True)
+
+    for service_name, log_text in service_logs.items():
+        if "-> FAIL" in log_text or "-> ERROR" in log_text:
+            print(f"\\n🔎 ANALYZING FAILURE FOR SERVICE: {service_name}", flush=True)
+            targeted_error_text = extract_core_error(log_text)
+            matched_historical = False
+            
+            if collection and targeted_error_text.strip():
+                try:
+                    results = collection.query(query_texts=[targeted_error_text], n_results=1)
+                    if results and results['metadatas'] and results['metadatas'][0]:
+                        distance = results['distances'][0][0]
+                        
+                        if distance < 0.4:
+                            confidence = round(100.0 - (distance * 40.0), 2)
+                        else:
+                            confidence = round(max(0.0, (1.0 - distance) * 100), 2)
+                        
+                        confidence = min(max(confidence, 0.0), 100.0)
+                        
+                        if confidence >= 75.0 and distance < 0.5:
+                            metadata = results['metadatas'][0][0]
+                            git_cmd = metadata.get('git_command') or ''
+                            
+                            print(f"=== [KNOWN FAILURE MATCHED] ===", flush=True)
+                            print(f"🎯 Match Confidence: {confidence}%", flush=True)
+                            
+                            if git_cmd.strip():
+                                print(f"🚀 RUNNING AUTOMATION: {git_cmd}", flush=True)
+                                venv_dir = os.path.join(workspace_dir, ".test-work", f"venv-{service_name}")
+                                shutil.rmtree(venv_dir, ignore_errors=True)
+                                
+                                subprocess.run(git_cmd, shell=True, cwd=workspace_dir, check=True)
+                                matched_historical = True
+                        else:
+                            print(f"ℹ️ Found historical match, but confidence ({confidence}%) was below the 75% threshold.", flush=True)
+                except Exception as e:
+                    print(f"ChromaDB query issue: {e}", flush=True)
+
+            if not matched_historical:
+                print(f"=== [NEW FAILURE] ===", flush=True)
+                if api_key:
+                    print(get_gemini_analysis(api_key, service_name, targeted_error_text), flush=True)
+
+    for root, dirs, _ in os.walk(os.path.join(workspace_dir, "generated")):
+        for d in dirs:
+            if d == "__pycache__": shutil.rmtree(os.path.join(root, d), ignore_errors=True)
+
+    sys.exit(0)
+
+if __name__ == '__main__':
+    analyze()
+"""
+}

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- NOTE (billing-gateway #712): this package lives on the private
+         "acme-internal" feed (see NuGet.config). `dotnet restore` fails
+         with NU1301 401 Unauthorized when the feed PAT has expired. -->
+    <PackageReference Include="Acme.Payments.Client" Version="1.4.0" />
+  </ItemGroup>
+
+</Project>
